@@ -185,11 +185,6 @@ window.CONTEUDO = {
         "icone": "assets/arvore-azul.png",
         "titulo": "Ao ar livre",
         "texto": "Boa parte da celebração acontece no gramado. Salto grosso e sapatos confortáveis são bem-vindos."
-      },
-      {
-        "icone": "assets/beija-flor-2-azul.png",
-        "titulo": "Para quem vem de fora",
-        "texto": "Em breve, dicas de hospedagem em Uberlândia."
       }
     ],
     "blocos": []
