@@ -416,8 +416,10 @@
   section.sec-azul > .wrap{position:relative;z-index:1}
   .sec-azul .btn{border-color:var(--nude);color:var(--nude)}
   .sec-azul .btn:hover,.sec-azul .btn.solid{background:var(--nude);color:var(--navy)}
-  .sec-azul .detail,.sec-azul .blk-faq details,.sec-azul .timeline .what{background:rgba(237,233,226,.08)!important;color:var(--nude)}
-  .sec-azul .detail .ico{background:rgba(237,233,226,.1)!important}
+  /* quadros quase sólidos: a estampa do fundo não atrapalha a leitura */
+  .sec-azul .detail,.sec-azul .blk-faq details,.sec-azul .timeline .what{background:rgba(17,26,44,.92)!important;color:var(--nude);border:1px solid rgba(237,233,226,.14);box-shadow:0 18px 40px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .sec-azul .detail p{opacity:.95}
+  .sec-azul .detail .ico{background:rgba(237,233,226,.12)!important}
   .sec-azul .detail .ico svg{color:var(--nude)}
   .sec-azul .timeline .dot{background:var(--navy)!important;border-color:var(--nude);box-shadow:0 0 0 6px var(--navy)!important}
   .sec-azul .timeline::before{background:rgba(237,233,226,.25)}
@@ -579,13 +581,12 @@
 
   const ENVELOPE = `<svg class="envelope" viewBox="0 0 400 440" aria-hidden="true">
     <defs>
-      <clipPath id="liner-flap"><path d="M24 178 L176 44 Q200 24 224 44 L376 178 Z"/></clipPath>
-      <clipPath id="liner-pocket"><path d="M14 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z"/></clipPath>
+      <clipPath id="liner"><path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z"/></clipPath>
     </defs>
     <path d="M6 178 L168 30 Q200 0 232 30 L394 178 Z" fill="#1b2e49" stroke="#1b2e49" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M24 178 L176 44 Q200 24 224 44 L376 178 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="340" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner-flap)"/>
     <rect x="0" y="172" width="400" height="268" rx="22" fill="#1b2e49"/>
-    <path d="M14 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="340" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner-pocket)"/>
+    <!-- forro estampado inteiro (aba + bolso numa peça só, sem faixa cortando a imagem) -->
+    <path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="340" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner)"/>
     <path d="M0 196 L186 336 Q200 346 214 336 L400 196 V418 Q400 440 378 440 H22 Q0 440 0 418 Z" fill="#20375a"/>
     <path d="M10 432 L180 300" stroke="#16263d" stroke-width="1" opacity=".6"/>
     <path d="M390 432 L220 300" stroke="#16263d" stroke-width="1" opacity=".35"/>
