@@ -371,7 +371,10 @@ const PRONTAS = {
       campos:[ { k:'icone', l:'Ícone ou desenho', t:'icone' }, T('titulo','Título'), A('texto','Texto', {rows:3}) ] } ]},
   presentes: { nome:'Presentes', intro:'A lista de presentes. Cada presente abre o QR Code do Pix com o valor já preenchido (configure a chave em “Contato e Pix”).', campos:[
     ...titulo('presentes'), A('presentes.texto','Texto'),
-    { k:'presentes.pixLivre', l:'Mostrar a opção “Pix livre” (valor que a pessoa escolhe)', t:'sim' },
+    { k:'presentes.pixLivre', l:'Mostrar a opção “Pix livre” em destaque (valor que a pessoa escolhe)', t:'sim' },
+    { k:'presentes.lojas', l:'Listas em lojas', t:'lista', item:'lista de loja', novo:{ nome:'Nome da loja', texto:'', link:'', botao:'Ver a lista' },
+      resumo:l => [l.nome, l.link], dica:'Cada uma vira um quadro em destaque, ao lado do Pix livre, com um botão que abre a lista de vocês no site da loja.',
+      campos:[ T('nome','Nome da loja'), A('texto','Texto', {rows:2}), T('link','Link da lista', {t:'url'}), T('botao','Texto do botão') ] },
     { k:'presentes.mostrar', l:'Presentes que aparecem antes do botão “Ver todos”', t:'numero', min:2, max:30, step:1, padrao:8, dica:'O resto fica escondido até o convidado tocar em “Ver todos os presentes”. Se a lista for menor que isso, o botão não aparece.' },
     { k:'presentes.mostrarGanhos', l:'Mostrar os presentes que já ganhamos (riscados, no fim da lista)', t:'sim' },
     { k:'presentes.itens', l:'Presentes', t:'lista', item:'presente', novo:{ nome:'Novo presente', descricao:'', valor:0, categoria:'', imagem:'', link:'' }, thumb:i => i.imagem,

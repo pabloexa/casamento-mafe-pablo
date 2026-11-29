@@ -597,7 +597,15 @@ window.CONTEUDO = {
       }
     ],
     "blocos": [],
-    "mostrar": 8
+    "mostrar": 8,
+    "lojas": [
+      {
+        "nome": "Camicado",
+        "texto": "Escolha um presente da nossa lista direto no site da Camicado.",
+        "link": "https://lista.camicado.com.br/mariafernandaepablo",
+        "botao": "Ver lista na Camicado"
+      }
+    ]
   },
   "confirmar": {
     "eyebrow": "Confirme sua presença",
@@ -606,7 +614,8 @@ window.CONTEUDO = {
     "agradecimento": "Obrigado! Recebemos sua confirmação. Até 05 de junho!",
     "blocos": [],
     "perguntas": [],
-    "pedirRestricao": false
+    "pedirRestricao": false,
+    "maxPessoas": 1
   },
   "rodape": {
     "data": "05 . 06 . 2027",

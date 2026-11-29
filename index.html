@@ -325,8 +325,22 @@
   .mais .btn svg{width:14px;height:14px;transition:transform .35s var(--ease)}
   .mais:not(.fechado) .btn svg{transform:rotate(180deg)}
   .mais small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
-  .pix-free{text-align:center;margin-top:46px;font-size:14px}
-  .pix-free a{cursor:pointer;font-weight:500}
+  /* Pix livre e listas em lojas, em destaque acima da lista */
+  .formas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:920px;margin:46px auto 0}
+  .forma{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:34px 30px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .forma > *{position:relative}
+  .forma .f-ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(27,46,73,.08)}
+  .forma .f-ico svg{width:22px;height:22px}
+  .forma .f-tit{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,2.6vw,31px);line-height:1.15}
+  .forma .f-cat{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);font-weight:500;margin-bottom:-8px}
+  .forma .f-txt{font-size:13.5px;opacity:.85;max-width:340px}
+  .forma.pix{background:var(--navy);color:var(--nude);box-shadow:0 24px 54px rgba(17,26,44,.24)}
+  .forma.pix::before{content:"";position:absolute;inset:0;background:url(assets/toile-azul.jpg) center/cover no-repeat;opacity:.22;pointer-events:none}
+  .forma.pix .f-ico{background:rgba(237,233,226,.14)}
+  .forma.pix .btn{background:var(--nude);color:var(--navy);border-color:var(--nude);padding:16px 30px}
+  .forma.pix .btn:hover{background:#fff}
+  .forma.loja{background:var(--paper);border:1px solid var(--line)}
+  section.alt .forma.loja{background:var(--nude)}
   .presentes .bg1{width:clamp(36px,3.8vw,54px);left:9%;top:110px}
   .presentes .bg2{width:clamp(30px,3vw,44px);right:10%;top:200px}
 
@@ -501,6 +515,8 @@
     .gift .g-desc{font-size:12px}
     .gift .btn{padding:11px 14px;letter-spacing:.2em}
     .gift .g-tag{top:16px;font-size:8px;letter-spacing:.18em;padding:6px 10px}
+    .forma{padding:28px 20px 26px}
+    .forma .btn,.forma.pix .btn{letter-spacing:.16em;padding:14px 18px;white-space:nowrap}
     .gift .g-cotas{margin:-6px 4px 14px;letter-spacing:.1em}
     .detail{border-radius:var(--r)}
   }
@@ -581,12 +597,12 @@
 
   const ENVELOPE = `<svg class="envelope" viewBox="0 0 400 440" aria-hidden="true">
     <defs>
-      <clipPath id="liner"><path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z"/></clipPath>
+      <clipPath id="liner"><path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V212 L214 342 Q200 352 186 342 L14 212 Z"/></clipPath>
     </defs>
     <path d="M6 178 L168 30 Q200 0 232 30 L394 178 Z" fill="#1b2e49" stroke="#1b2e49" stroke-width="12" stroke-linejoin="round"/>
     <rect x="0" y="172" width="400" height="268" rx="22" fill="#1b2e49"/>
     <!-- forro estampado inteiro (aba + bolso numa peça só, sem faixa cortando a imagem) -->
-    <path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V190 L214 322 Q200 334 186 322 L14 190 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="340" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner)"/>
+    <path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V212 L214 342 Q200 352 186 342 L14 212 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner)"/>
     <path d="M0 196 L186 336 Q200 346 214 336 L400 196 V418 Q400 440 378 440 H22 Q0 440 0 418 Z" fill="#20375a"/>
     <path d="M10 432 L180 300" stroke="#16263d" stroke-width="1" opacity=".6"/>
     <path d="M390 432 L220 300" stroke="#16263d" stroke-width="1" opacity=".35"/>
@@ -656,6 +672,7 @@
 
     presentes: { cls:'presentes', html: d => `<div class="wrap">${head(d)}
       ${d.texto ? `<p class="lead reveal d2">${fmt(d.texto)}</p>` : ''}
+      ${outrasFormas(d)}
       <div class="chips" data-chips></div>
       <div class="gifts">${ordemPresentes(d).map(({g, i}) => { const ct = cotas(g), ganho = ganhou(g), fav = g.destaque && !ganho;
         return `<article class="gift reveal${ganho ? ' ganho' : ''}${fav ? ' fav' : ''}" data-gift="${i}" data-cat="${esc(g.categoria||'')}">
@@ -668,7 +685,6 @@
         ${ct.total ? `<div class="g-cotas"><div class="bar"><i style="width:${Math.round(ct.rec / ct.total * 100)}%"></i></div>${ct.rec} de ${ct.total} cotas</div>` : ''}
         ${ganho ? '<span class="btn g-ok">Já ganhamos ♡</span>' : `<button class="btn solid" type="button" data-give="${i}">Presentear</button>`}</article>`; }).join('')}</div>
       <div class="mais" data-mais hidden></div>
-      ${d.pixLivre !== false ? `<p class="pix-free reveal">Prefere escolher o valor? <a data-pix-livre>Presentear com Pix livre</a></p>` : ''}
       </div>` },
 
     confirmar: { cls:'rsvp', html: d => `<div class="toile-bg"></div>
@@ -690,6 +706,21 @@
     return (d.itens || []).map((g, i) => ({ g, i }))
       .filter(x => x.g && !x.g.oculto && !(d.mostrarGanhos === false && ganhou(x.g)))
       .sort((a, b) => peso(a) - peso(b) || a.i - b.i);
+  }
+
+  /* Destaques acima da lista: Pix livre e listas em lojas (ex.: Camicado) */
+  function outrasFormas(d){
+    const pix = d.pixLivre !== false ? `<div class="forma pix reveal d2">
+        <div class="f-ico">${MP.arte('i:heart')}</div>
+        <p class="f-tit">Prefere escolher o valor?</p>
+        <button class="btn" type="button" data-pix-livre>Presentear com Pix livre</button></div>` : '';
+    const lojas = (d.lojas || []).filter(l => l && safeUrl(l.link)).map(l => `<div class="forma loja reveal d3">
+        <div class="f-ico">${MP.arte('i:gift')}</div>
+        <div class="f-cat">Lista de presentes</div>
+        <p class="f-tit">${fmt(l.nome || 'Nossa lista')}</p>
+        ${l.texto ? `<p class="f-txt">${fmt(l.texto)}</p>` : ''}
+        <a class="btn solid" href="${esc(safeUrl(l.link))}" target="_blank" rel="noopener">${esc(l.botao || 'Ver a lista')}</a></div>`).join('');
+    return pix || lojas ? `<div class="formas">${pix}${lojas}</div>` : '';
   }
 
   /* Formulário de confirmação, montado com o que foi escolhido no painel */
