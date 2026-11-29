@@ -597,12 +597,13 @@
 
   const ENVELOPE = `<svg class="envelope" viewBox="0 0 400 440" aria-hidden="true">
     <defs>
-      <clipPath id="liner"><path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V212 L214 342 Q200 352 186 342 L14 212 Z"/></clipPath>
+      <clipPath id="liner"><path d="M16 236 V177.4 L188 31 Q200 20 212 31 L384 177.4 V236 L214 352 Q200 362 186 352 Z"/></clipPath>
     </defs>
-    <path d="M6 178 L168 30 Q200 0 232 30 L394 178 Z" fill="#1b2e49" stroke="#1b2e49" stroke-width="12" stroke-linejoin="round"/>
-    <rect x="0" y="172" width="400" height="268" rx="22" fill="#1b2e49"/>
-    <!-- forro estampado inteiro (aba + bolso numa peça só, sem faixa cortando a imagem) -->
-    <path d="M14 178 H24 L176 44 Q200 24 224 44 L376 178 H386 V212 L214 342 Q200 352 186 342 L14 212 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner)"/>
+    <!-- aba aberta e corpo: mesma largura, cantos encaixados -->
+    <path d="M0 170 L188 10 Q200 0 212 10 L400 170 Z" fill="#1b2e49"/>
+    <path d="M0 170 H400 V418 Q400 440 378 440 H22 Q0 440 0 418 Z" fill="#1b2e49"/>
+    <!-- forro estampado numa peça só, com borda azul de 16px igual em volta (a parte de baixo fica escondida sob a frente) -->
+    <path d="M16 236 V177.4 L188 31 Q200 20 212 31 L384 177.4 V236 L214 352 Q200 362 186 352 Z" fill="#ede9e2"/><image style="mix-blend-mode:multiply" href="assets/toile-creme.jpg" x="0" y="0" width="400" height="370" preserveAspectRatio="xMidYMid slice" clip-path="url(#liner)"/>
     <path d="M0 196 L186 336 Q200 346 214 336 L400 196 V418 Q400 440 378 440 H22 Q0 440 0 418 Z" fill="#20375a"/>
     <path d="M10 432 L180 300" stroke="#16263d" stroke-width="1" opacity=".6"/>
     <path d="M390 432 L220 300" stroke="#16263d" stroke-width="1" opacity=".35"/>
