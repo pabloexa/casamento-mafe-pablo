@@ -15,7 +15,7 @@ const VOOS = { f1:'Voo suave', f2:'Planar', f3:'Pairar (beija-flor)', f4:'Voo em
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const paras = s => String(s || '').split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${fmt(p.trim())}</p>`).join('');
-const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(String(u||'').trim()) ? String(u).trim() : '';
+const safeUrl = u => { const s = String(u||'').trim(); if (/^(https?:|mailto:|tel:)/i.test(s)) return s; return /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#:]\S*)?$/i.test(s) ? 'https://' + s : ''; }; // link sem https:// ganha https://
 const imgUrl = u => /^(data:image\/|https?:|assets\/|fotos\/)/i.test(String(u||'')) ? String(u) : '';
 const num = (v, d) => { const n = parseFloat(v); return isNaN(n) ? d : n; };
 const pick = (v, ok, d) => ok.includes(v) ? v : d;
