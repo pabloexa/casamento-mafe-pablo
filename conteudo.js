@@ -108,7 +108,7 @@ window.CONTEUDO = {
   "local": {
     "eyebrow": "Onde",
     "titulo": "Chácara *Bela Vista*",
-    "texto": "Gramados, pergolado, palmeiras e um grande abacateiro: foi desse cenário que nasceram os desenhos da nossa papelaria — uma releitura do clássico toile, em azul.\n\nA cerimônia e boa parte da festa acontecem ao ar livre, nos jardins da chácara. O local tem estacionamento amplo.",
+    "texto": "A cerimônia e boa parte da festa acontecem ao ar livre, nos jardins da chácara. O local tem estacionamento amplo.",
     "endereco": "R. João Vaz Ferreira, 300\nChácaras Rancho Alegre · Uberlândia · MG\nCEP 38412-681",
     "linkMaps": "https://www.google.com/maps/search/?api=1&query=Ch%C3%A1cara%20Bela%20Vista%2C%20R.%20Jo%C3%A3o%20Vaz%20Ferreira%2C%20300%2C%20Uberl%C3%A2ndia%20-%20MG",
     "linkWaze": "https://waze.com/ul?q=R.%20Jo%C3%A3o%20Vaz%20Ferreira%2C%20300%2C%20Uberl%C3%A2ndia%20-%20MG&navigate=yes",
