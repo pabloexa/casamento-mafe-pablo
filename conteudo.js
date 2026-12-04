@@ -615,11 +615,7 @@ window.CONTEUDO = {
     "blocos": [],
     "perguntas": [],
     "pedirRestricao": false,
-    "maxPessoas": 1,
-    "linkExterno": "https://assessoriavip.com.br/rsvpUnico/fb8d1740c0d911f1a36f0717ba66ba57",
-    "modoExterno": "botao",
-    "botaoExterno": "Confirmar minha presença",
-    "notaExterno": "A confirmação é feita na página da nossa assessoria. É só digitar seu nome como está no convite."
+    "maxPessoas": 1
   },
   "rodape": {
     "data": "05 . 06 . 2027",
@@ -926,6 +922,13 @@ window.CONTEUDO = {
             "texto": "Localizado a 3 minutos do Center Shopping Uberlândia, este hotel moderno e econômico fica a 3 km do Teatro Municipal de Uberlândia e a 8 km do Aeroporto de Uberlândia.",
             "link": "booking.com/hotel/br/ibis-uberlandia.pt-br.html",
             "botao": "VER HOTEL"
+          },
+          {
+            "icone": "i:map-pin",
+            "titulo": "Gran Executive Hotel",
+            "texto": "O Gran Executive Hotel oferece acomodações 4 estrelas, piscina ao ar livre e uma academia de última geração em Uberlândia, Minas Gerais, a apenas 150 metros do Center Shopping. Além disso, um bar está disponível no local.",
+            "link": "https://www.booking.com/hotel/br/gran-executive.pt-br.html?aid=1726433&label=gran-executive-L8GGtv6I%2A_m8xGf8o%2Af%2AgwS456128101647%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-301426772776%3Alp9101249%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YbC4OlOULAnvcrFmvh1xnqM&sid=bd0ee2a83b5f6653e49c286cba5e7503&all_sr_blocks=206542902_204895858_0_1_0_686917&checkin=2026-12-11&checkout=2026-12-13&dest_id=-677421&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&highlighted_blocks=206542902_204895858_0_1_0_686917&hpos=1&matching_block_id=206542902_204895858_0_1_0_686917&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&sr_pri_blocks=206542902_204895858_0_1_0_686917_73280&srepoch=1796428144&srpvid=4407ab762939a683a2816c8784f69ddd&type=total&ucfs=1&",
+            "botao": "ver hotel"
           }
         ]
       }
