@@ -819,7 +819,8 @@ function painelPublicar(){
 }
 
 /* ═════════ Prévia do link no WhatsApp ═════════ */
-const baseSite = () => { const R = REPO(); return `https://${String(R.dono).toLowerCase()}.github.io/${R.nome}/`; };
+// Endereço público do site: o próprio endereço do painel (ex.: https://mafeepablo.com/); fora do ar, o do GitHub Pages
+const baseSite = () => { if (location.protocol === 'https:') return new URL('.', location.href).href; const R = REPO(); return `https://${String(R.dono).toLowerCase()}.github.io/${R.nome}/`; };
 function painelCompartilhar(){
   const c = S.dados.compartilhar ??= {};
   const card = el('div', {class:'card'});
