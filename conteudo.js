@@ -915,6 +915,13 @@ window.CONTEUDO = {
             "texto": "O Mercure Uberlândia está localizado na região central da cidade e faz parte de um dos maiores complexos mixed use do Brasil, pois conta com o Hotel, Center Shopping, Center Convention e a UBT Uberlandia Business Tower.",
             "link": "https://www.booking.com/hotel/br/plaza-shopping.pt-br.html?aid=2378099&label=olr-gmcc%3ACj0KCQiAk_DXBhCoARIsAHE-omNh39LZ0MMBXkQ_YHMEU6_hjft8TN204TYMKfWpRkeDGN7us12Clv4aArFDEALw_wcB&sid=bd0ee2a83b5f6653e49c286cba5e7503&all_sr_blocks=32977006_94413655_2_1_0&checkin=2026-12-11&checkout=2026-12-13&dest_id=-677421&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&highlighted_blocks=32977006_94413655_2_1_0&hpos=1&matching_block_id=32977006_94413655_2_1_0&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&sr_pri_blocks=32977006_94413655_2_1_0__120130&srepoch=1794943831&srpvid=a16189253aaa1758&type=total&ucfs=1&#hotelTmpl",
             "botao": "Ver hotel"
+          },
+          {
+            "icone": "i:coffee",
+            "titulo": "Hotel Ibis",
+            "texto": "Localizado a 3 minutos do Center Shopping Uberlândia, este hotel moderno e econômico fica a 3 km do Teatro Municipal de Uberlândia e a 8 km do Aeroporto de Uberlândia.",
+            "link": "booking.com/hotel/br/ibis-uberlandia.pt-br.html",
+            "botao": "VER HOTEL"
           }
         ]
       }
