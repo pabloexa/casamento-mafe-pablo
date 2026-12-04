@@ -85,7 +85,7 @@ window.CONTEUDO = {
     "texto": "Entre árvores, pássaros e jardins, escolhemos celebrar o começo da nossa família ao lado de quem faz parte da nossa história.",
     "fotos": [
       {
-        "imagem": "fotos/8e063bc8435d06b2.jpg",
+        "imagem": "fotos/59d6e7d74daad1fd.jpg",
         "legenda": ""
       },
       {
