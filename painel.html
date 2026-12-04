@@ -389,8 +389,13 @@ const PRONTAS = {
         { k:'categoria', l:'Categoria', t:'categoria', dica:'Os presentes são agrupados por categoria (ex.: Casa, Lua de mel).' },
         { k:'imagem', l:'Imagem (opcional)', t:'imagem', max:900 },
         T('link','Link de uma loja (opcional)', {t:'url', dica:'Se preencher, aparece o botão “Ver na loja”.'}) ] } ]},
-  confirmar: { nome:'Confirmação', intro:'O formulário de confirmação de presença. As respostas chegam no WhatsApp de “Contato e Pix” e, se ligar, numa planilha do Google (veja “Confirmações recebidas”).', campos:[
-    ...titulo('confirmar'), A('confirmar.texto','Texto', {rows:2}), A('confirmar.agradecimento','Mensagem depois de enviar', {rows:2}),
+  confirmar: { nome:'Confirmação', intro:'A confirmação de presença. Com o link da assessoria preenchido, os convidados confirmam por lá. Sem ele, aparece o formulário do site, e as respostas chegam no WhatsApp de “Contato e Pix” e, se ligar, numa planilha do Google (veja “Confirmações recebidas”).', campos:[
+    ...titulo('confirmar'), A('confirmar.texto','Texto', {rows:2}),
+    T('confirmar.linkExterno','Link de confirmação da assessoria', {t:'url', dica:'Ex.: o link da Assessoria VIP. Preenchido, ele substitui o formulário do site. Apague para voltar ao formulário.'}),
+    { k:'confirmar.modoExterno', l:'Como mostrar a confirmação da assessoria', t:'select', opcoes:[['botao','Botão que abre a página da assessoria'],['embutir','Página da assessoria dentro do site']], dica:'O botão é mais rápido e fica melhor no celular.' },
+    T('confirmar.botaoExterno','Texto do botão', {dica:'Padrão: “Confirmar minha presença”.'}),
+    A('confirmar.notaExterno','Aviso acima do botão (opcional)', {rows:2}),
+    A('confirmar.agradecimento','Mensagem depois de enviar (formulário do site)', {rows:2}),
     { k:'confirmar.maxPessoas', l:'Máximo de pessoas por confirmação', t:'numero', min:1, max:10, step:1, padrao:5, dica:'Com 1, a pergunta “Quantas pessoas” some do formulário.' },
     { k:'confirmar.pedirRestricao', l:'Perguntar sobre restrição alimentar', t:'sim' },
     { k:'confirmar.pedirMensagem', l:'Deixar espaço para uma mensagem aos noivos', t:'sim' },

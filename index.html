@@ -362,6 +362,11 @@
   .rsvp .rsvp-erro{color:#b0433a;font-size:13px;text-align:center;margin:0}
   .rsvp input:focus,.rsvp select:focus,.rsvp textarea:focus{outline:none;border-color:var(--navy);background:#fff}
   .rsvp .send{justify-self:center;margin-top:14px}
+  .rsvp .rsvp-ext{display:grid;justify-items:center;gap:18px}
+  .rsvp .rsvp-ext .send{margin-top:4px;padding:18px 36px}
+  .rsvp .rsvp-nota{margin:0;font-size:14px;color:#5b6575;text-align:center}
+  .rsvp .rsvp-nota a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+  .rsvp .rsvp-frame{width:100%;height:720px;border:1px solid rgba(27,46,73,.15);border-radius:var(--r-lg);background:#fff}
   .rsvp .thanks{display:none;text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;padding:20px 0}
   .rsvp .thanks.show{display:block}
   .rsvp .br1{width:clamp(44px,5vw,72px);left:7%;top:12%;z-index:1}
@@ -496,6 +501,8 @@
     .rsvp{border-radius:var(--r-lg)}
     .rsvp .card{padding:48px 22px 40px;border-radius:var(--r-lg)}
     .rsvp .row2{grid-template-columns:1fr}
+    .rsvp .rsvp-ext .send{padding:16px 22px;letter-spacing:.14em;white-space:nowrap}
+    .rsvp .rsvp-frame{height:640px}
     .convite .bc{right:2%;top:-10px}
     .programa .bp{right:4%;top:40px}
     .presentes .bg1{left:4%;top:60px}.presentes .bg2{right:4%;top:140px}
@@ -694,8 +701,7 @@
         <div class="eyebrow">${fmt(d.eyebrow)}</div>
         <h2>${fmt(d.titulo)}</h2>
         <p class="lead">${fmt(d.texto)}</p>
-        ${formRsvp(d)}
-        <div class="thanks" data-thanks>${fmt(d.agradecimento)}</div>
+        ${rsvpExterno(d) || formRsvp(d) + `<div class="thanks" data-thanks>${fmt(d.agradecimento)}</div>`}
       </div>` }
   };
 
@@ -722,6 +728,17 @@
         ${l.texto ? `<p class="f-txt">${fmt(l.texto)}</p>` : ''}
         <a class="btn solid" href="${esc(safeUrl(l.link))}" target="_blank" rel="noopener">${esc(l.botao || 'Ver a lista')}</a></div>`).join('');
     return pix || lojas ? `<div class="formas">${pix}${lojas}</div>` : '';
+  }
+
+  /* Confirmação por um serviço de fora (ex.: Assessoria VIP): botão ou página embutida */
+  function rsvpExterno(d){
+    const url = safeUrl(d.linkExterno); if (!url) return '';
+    const nota = d.notaExterno ? `<p class="rsvp-nota">${fmt(d.notaExterno)}</p>` : '';
+    if (d.modoExterno === 'embutir') return `<div class="rsvp-ext">${nota}
+          <iframe class="rsvp-frame" src="${esc(url)}" title="Confirmação de presença" loading="lazy"></iframe>
+          <p class="rsvp-nota">Não carregou? <a href="${esc(url)}" target="_blank" rel="noopener">Abrir a confirmação em outra aba</a></p></div>`;
+    return `<div class="rsvp-ext">${nota}
+          <a class="btn solid send" href="${esc(url)}" target="_blank" rel="noopener">${esc(d.botaoExterno || 'Confirmar minha presença')}</a></div>`;
   }
 
   /* Formulário de confirmação, montado com o que foi escolhido no painel */

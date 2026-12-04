@@ -615,7 +615,11 @@ window.CONTEUDO = {
     "blocos": [],
     "perguntas": [],
     "pedirRestricao": false,
-    "maxPessoas": 1
+    "maxPessoas": 1,
+    "linkExterno": "https://assessoriavip.com.br/rsvpUnico/fb8d1740c0d911f1a36f0717ba66ba57",
+    "modoExterno": "botao",
+    "botaoExterno": "Confirmar minha presença",
+    "notaExterno": "A confirmação é feita na página da nossa assessoria. É só digitar seu nome como está no convite."
   },
   "rodape": {
     "data": "05 . 06 . 2027",
