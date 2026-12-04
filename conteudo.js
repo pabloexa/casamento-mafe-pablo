@@ -136,7 +136,7 @@ window.CONTEUDO = {
       {
         "hora": "19h",
         "titulo": "Jantar",
-        "texto": "Servido no salão."
+        "texto": "Servido no jardim da chácara"
       }
     ],
     "blocos": []
@@ -248,14 +248,6 @@ window.CONTEUDO = {
         "descricao": "Faça as madrugadas em fins de semana do noivo mais felizes",
         "valor": 400,
         "categoria": "Experiências",
-        "imagem": "",
-        "link": ""
-      },
-      {
-        "nome": "Fundo para a primeira briga",
-        "descricao": "Flores e chocolate para o pedido de desculpas (de quem errou).",
-        "valor": 150,
-        "categoria": "Divertidos",
         "imagem": "",
         "link": ""
       },
@@ -381,8 +373,8 @@ window.CONTEUDO = {
       },
       {
         "nome": "Primeira conta de luz",
-        "descricao": "Alguém tem que pagar o ar-condicionado ligado a noite toda.",
-        "valor": 300,
+        "descricao": "Alguém tem que pagar o ar-condicionado ligado a noite toda. Alô Exa Energia!!!",
+        "valor": 399,
         "categoria": "Divertidos",
         "imagem": "",
         "link": ""
@@ -594,6 +586,15 @@ window.CONTEUDO = {
         "categoria": "Lua de mel",
         "imagem": "",
         "link": ""
+      },
+      {
+        "nome": "Sorveteira",
+        "descricao": "Pra ajudar o casal a começar a fazer sorvete artesanal",
+        "valor": 500,
+        "categoria": "Casa",
+        "imagem": "",
+        "link": "",
+        "cotas": 0
       }
     ],
     "blocos": [],
