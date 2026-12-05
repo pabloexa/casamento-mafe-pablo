@@ -808,7 +808,7 @@ function painelPublicar(){
     el('div', {style:'display:flex;gap:8px;flex-wrap:wrap'},
       el('button', {class:'b line sm', type:'button', onclick:baixar}, 'Baixar conteúdo'),
       el('button', {class:'b line sm', type:'button', onclick:carregarArquivo}, 'Carregar arquivo'),
-      el('button', {class:'b danger sm', type:'button', onclick:() => { if (confirm('Descartar todas as alterações que ainda não foram publicadas?')){ S.dados = clone(S.publicado); S.temp = {}; mudou(); renderEditor(); renderSide(); } }}, 'Descartar alterações'))));
+      el('button', {class:'b danger sm', type:'button', onclick:() => { if (confirm('Descartar todas as alterações que ainda não foram publicadas?')){ S.dados = clone(S.publicado); S.base = clone(S.publicado); S.temp = {}; mudou(); renderEditor(); renderSide(); } }}, 'Descartar alterações'))));
   const R2 = REPO();
   const f = k => inputText(R2[k], v => { GH.repo = Object.assign(GH.repo, {[k]:v}); });
   box.append(el('details', {class:'card'}, el('summary', {}, 'Avançado'),
@@ -997,6 +997,24 @@ async function nomeArquivo(dataUrl){
   catch(e){ return 'fotos/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + '.' + ext; }
 }
 const arquivoJs = d => 'window.CONTEUDO = ' + JSON.stringify(d, null, 2) + ';\n';
+/* Junta as suas alterações com o que está no site agora (que pode ter mudado em outro aparelho ou por outra pessoa):
+   base = conteúdo em que suas edições se basearam; meu = suas edições; site = o que está publicado agora.
+   O que você não mexeu vem do site; o que você mexeu vence. Listas contam como um valor só. */
+const cl = v => v === undefined ? undefined : clone(v);
+const ehObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function mesclar(base, meu, site){
+  if (same(meu, base)) return cl(site);
+  if (same(site, base) || site === undefined) return cl(meu);
+  if (ehObj(base) && ehObj(meu) && ehObj(site)){
+    const r = {};
+    for (const k of new Set([...Object.keys(site), ...Object.keys(meu), ...Object.keys(base)])){
+      const v = mesclar(base[k], meu[k], site[k]);
+      if (v !== undefined) r[k] = v;
+    }
+    return r;
+  }
+  return cl(meu);
+}
 
 async function publicar(){
   if (!GH.token){ abrir('publicar'); toast('Primeiro ligue o painel ao site (passo único).'); return; }
@@ -1012,8 +1030,8 @@ async function publicar(){
         o[k] = p;
       } else if (v && typeof v === 'object') await varrer(v); } };
     await varrer(dados);
-    arquivos.push({ path:'conteudo.js', content:b64(arquivoJs(dados)) });
     const R = REPO();
+    let final = dados;
     // Prévia do link (WhatsApp): o título e a imagem precisam estar escritos no index.html
     if (!same(dados.compartilhar, S.publicado.compartilhar) || !S.cabecalhoOk){
       try {
@@ -1029,8 +1047,10 @@ async function publicar(){
         const ref = await gh(`/git/ref/heads/${R.ramo}`);
         const base = ref.object.sha;
         const baseCommit = await gh(`/git/commits/${base}`);
+        const noSite = completar(parseConteudo(await gh(`/contents/conteudo.js?ref=${base}`, { headers:{ Accept:'application/vnd.github.raw+json' } })));
+        final = mesclar(S.base, dados, noSite);
         const tree = [];
-        for (const f of arquivos){ const blob = await gh('/git/blobs', { method:'POST', body:{ content:f.content, encoding:'base64' } }); tree.push({ path:f.path, mode:'100644', type:'blob', sha:blob.sha }); }
+        for (const f of [...arquivos, { path:'conteudo.js', content:b64(arquivoJs(final)) }]){ const blob = await gh('/git/blobs', { method:'POST', body:{ content:f.content, encoding:'base64' } }); tree.push({ path:f.path, mode:'100644', type:'blob', sha:blob.sha }); }
         const t = await gh('/git/trees', { method:'POST', body:{ base_tree:baseCommit.tree.sha, tree } });
         const autor = R.autor ? { name:R.autor, email:`${R.autorId}+${R.autor}@users.noreply.github.com` } : undefined;
         const c = await gh('/git/commits', { method:'POST', body:Object.assign({ message:'Atualiza o site pelo painel', tree:t.sha, parents:[base] }, autor ? { author:autor } : {}) });
@@ -1039,11 +1059,12 @@ async function publicar(){
       } catch(err){ if (tentativa === 2 || !/fast forward|Update is not a fast/i.test(err.message)) throw err; }
     }
     Object.assign(S.temp, novos);
-    S.dados = dados; S.publicado = clone(dados);
+    const juntou = !same(final, dados);
+    S.dados = final; S.publicado = clone(final); S.base = clone(final);
     await idb.del('rascunho');
     mudou(true); renderEditor();
     status('ok', 'Publicado');
-    toast('Publicado! O site se atualiza em 1 a 2 minutos.', 6000);
+    toast(juntou ? 'Publicado! Suas alterações foram juntadas com mudanças que já estavam no site. O site se atualiza em 1 a 2 minutos.' : 'Publicado! O site se atualiza em 1 a 2 minutos.', 7000);
   } catch(err){
     status('err', 'Erro ao publicar');
     toast('Não consegui publicar: ' + err.message, 8000);
@@ -1105,7 +1126,7 @@ function mudou(silencioso){
   const pend = !same(S.dados, S.publicado);
   if (!silencioso) status(pend ? 'pend' : 'ok', pend ? 'Alterações ainda não publicadas' : 'Tudo publicado');
   clearTimeout(tPrev); tPrev = setTimeout(enviarPrevia, 250);
-  clearTimeout(tSave); tSave = setTimeout(() => { pend ? idb.set('rascunho', { dados:S.dados, base:S.publicado, quando:Date.now() }) : idb.del('rascunho'); }, 600);
+  clearTimeout(tSave); tSave = setTimeout(() => { pend ? idb.set('rascunho', { dados:S.dados, base:S.base, quando:Date.now() }) : idb.del('rascunho'); }, 600);
 }
 $('#btnPub').addEventListener('click', publicar);
 
@@ -1122,17 +1143,17 @@ async function carregarPublicado(){
 (async () => {
   try { S.publicado = completar(await carregarPublicado()); }
   catch(e){ $('#editor').append(el('div', {class:'banner err'}, e.message)); status('err', 'Erro'); return; }
-  S.dados = clone(S.publicado);
+  S.dados = clone(S.publicado); S.base = clone(S.publicado);
   const r = await idb.get('rascunho');
   if (r && r.dados){
     completar(r.dados); completar(r.base);
     if (!same(r.dados, S.publicado)){
-      if (same(r.base, S.publicado)){ S.dados = r.dados; toast('Continuando de onde você parou (rascunho salvo neste aparelho).'); }
+      if (same(r.base, S.publicado)){ S.dados = r.dados; S.base = r.base; toast('Continuando de onde você parou (rascunho salvo neste aparelho).'); }
       else {
         S.aviso = el('div', {class:'banner'}, el('b', {}, 'O site foi atualizado depois do seu último rascunho. '), 'Quer continuar o rascunho deste aparelho ou começar do que está no site agora?',
           el('div', {class:'row'},
             el('button', {class:'b navy sm', type:'button', onclick:() => { S.aviso = null; mudou(); renderEditor(); }}, 'Usar o que está no site'),
-            el('button', {class:'b line sm', type:'button', onclick:() => { S.dados = r.dados; S.aviso = null; mudou(); renderEditor(); renderSide(); }}, 'Continuar meu rascunho')));
+            el('button', {class:'b line sm', type:'button', onclick:() => { S.dados = mesclar(r.base, r.dados, S.publicado); S.aviso = null; mudou(); renderEditor(); renderSide(); }}, 'Continuar meu rascunho')));
       }
     }
   }
