@@ -200,7 +200,7 @@ window.CONTEUDO = {
         "descricao": "Uma noite especial a dois, com vista e um bom vinho.",
         "valor": 350,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1639244132045-94c307ff4bfc?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -208,7 +208,7 @@ window.CONTEUDO = {
         "descricao": "Para os primeiros jantares na casa nova.",
         "valor": 800,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1580929753603-10519c6e480a?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -216,7 +216,7 @@ window.CONTEUDO = {
         "descricao": "Aprender uma receita nova juntos.",
         "valor": 400,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1556911073-38141963c9e0?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -224,7 +224,7 @@ window.CONTEUDO = {
         "descricao": "Para ela dormir em paz durante as madrugadas de PSN do noivo.",
         "valor": 700,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1766338055584-5ffe426a7e57?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -232,7 +232,7 @@ window.CONTEUDO = {
         "descricao": "Um dia inteiro de mar durante a viagem.",
         "valor": 600,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1552160757-52790c6f4faf?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -240,7 +240,7 @@ window.CONTEUDO = {
         "descricao": "Nosso café da manhã agradece.",
         "valor": 1200,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1616388761741-a5936c6f61f6?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -248,7 +248,7 @@ window.CONTEUDO = {
         "descricao": "Faça as madrugadas em fins de semana do noivo mais felizes",
         "valor": 400,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -256,7 +256,7 @@ window.CONTEUDO = {
         "descricao": "Para estender a lua de mel por mais um dia.",
         "valor": 900,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1711059985570-4c32ed12a12c?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -264,7 +264,7 @@ window.CONTEUDO = {
         "descricao": "Para brindar sempre que der vontade.",
         "valor": 300,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1765850258962-61c55ba2be3b?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -272,7 +272,7 @@ window.CONTEUDO = {
         "descricao": "Ingressos para cantarmos alto juntos.",
         "valor": 500,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1758550445758-165aeab5b26e?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -280,7 +280,7 @@ window.CONTEUDO = {
         "descricao": "Porque ninguém vai querer cozinhar depois da festa.",
         "valor": 120,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -288,7 +288,7 @@ window.CONTEUDO = {
         "descricao": "Qualquer ajuda já faz a viagem ficar mais bonita.",
         "valor": 330,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1561956021-947f09ae0101?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -296,7 +296,7 @@ window.CONTEUDO = {
         "descricao": "Lençóis macios para a casa nova.",
         "valor": 500,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -304,7 +304,7 @@ window.CONTEUDO = {
         "descricao": "Já garantindo a comemoração do nosso primeiro aniversário.",
         "valor": 1200,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1760611052810-c2a4f17c78ef?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -312,7 +312,7 @@ window.CONTEUDO = {
         "descricao": "Para caber tudo o que ela vai trazer da viagem.",
         "valor": 700,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1670888664952-efff442ec0d2?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -320,7 +320,7 @@ window.CONTEUDO = {
         "descricao": "Uma cota para nos levar até o destino da lua de mel.",
         "valor": 1000,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1545132147-d037e6c54cfd?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -328,7 +328,7 @@ window.CONTEUDO = {
         "descricao": "Para os jantares rápidos depois do trabalho.",
         "valor": 550,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1774074645537-f72f70d40d12?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -336,7 +336,7 @@ window.CONTEUDO = {
         "descricao": "Para escolhermos melhor o vinho das taças que vocês deram.",
         "valor": 450,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1774684047298-193cd2f986d9?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -344,7 +344,7 @@ window.CONTEUDO = {
         "descricao": "Para a noiva finalmente ganhar do noivo.",
         "valor": 450,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -352,7 +352,7 @@ window.CONTEUDO = {
         "descricao": "Um dia de spa para descansar depois da festa.",
         "valor": 450,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1741522509438-a120c0bb5e88?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -360,7 +360,7 @@ window.CONTEUDO = {
         "descricao": "Menos tempo varrendo, mais tempo juntos.",
         "valor": 1500,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -368,7 +368,7 @@ window.CONTEUDO = {
         "descricao": "Para arrasarmos na pista no aniversário de casamento.",
         "valor": 350,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1763713512972-58f361318408?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -376,7 +376,7 @@ window.CONTEUDO = {
         "descricao": "Alguém tem que pagar o ar-condicionado ligado a noite toda. Alô Exa Energia!!!",
         "valor": 399,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1794416982138-f72164367d03?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -384,7 +384,7 @@ window.CONTEUDO = {
         "descricao": "Para acordar sem pressa nenhuma.",
         "valor": 200,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1675125530909-15213f01a9e1?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -392,7 +392,7 @@ window.CONTEUDO = {
         "descricao": "Para os passarinhos do nosso convite terem onde pousar.",
         "valor": 250,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1486484290742-0ce4eb743a34?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -400,7 +400,7 @@ window.CONTEUDO = {
         "descricao": "Sessões com pipoca garantidas por um ano inteiro.",
         "valor": 400,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -408,7 +408,7 @@ window.CONTEUDO = {
         "descricao": "O noivo agradece muito.",
         "valor": 500,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1613243555988-441166d4d6fd?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -416,7 +416,7 @@ window.CONTEUDO = {
         "descricao": "Uma rodada por sua conta, com brinde em sua homenagem.",
         "valor": 150,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1752435465708-4872db65303b?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -424,7 +424,7 @@ window.CONTEUDO = {
         "descricao": "Para acabar de vez com a discussão de quem lava a louça.",
         "valor": 2500,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1775871104604-47821973474e?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -432,7 +432,7 @@ window.CONTEUDO = {
         "descricao": "Cachoeiras e queijo canastra, aqui pertinho de Uberlândia.",
         "valor": 900,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1656288227038-28aaa4f6b8ad?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -440,7 +440,7 @@ window.CONTEUDO = {
         "descricao": "Para o noivo, nas noites em que perder a discussão.",
         "valor": 100,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1553114552-c4ece3a33c93?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -448,7 +448,7 @@ window.CONTEUDO = {
         "descricao": "Para conhecermos o fundo do mar de perto.",
         "valor": 550,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1759414478236-292c50016d7f?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -456,7 +456,7 @@ window.CONTEUDO = {
         "descricao": "Para os bolos de domingo.",
         "valor": 900,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1693875161668-5c4ae0f2bf20?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -464,7 +464,7 @@ window.CONTEUDO = {
         "descricao": "Ingressos para torcermos juntos.",
         "valor": 300,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1781650104690-a5309d91a26b?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -472,7 +472,7 @@ window.CONTEUDO = {
         "descricao": "Uma causa nobre para o estilo do noivo.",
         "valor": 80,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1585499583264-491df5142e83?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -480,7 +480,7 @@ window.CONTEUDO = {
         "descricao": "Para explorar cada cantinho do destino.",
         "valor": 600,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -488,7 +488,7 @@ window.CONTEUDO = {
         "descricao": "Toalhas fofinhas para o banheiro novo.",
         "valor": 250,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1760722974657-f64bce2f9cc5?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -496,7 +496,7 @@ window.CONTEUDO = {
         "descricao": "Coragem a dois, lá do alto.",
         "valor": 600,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1783410449716-2996851ac08d?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -504,7 +504,7 @@ window.CONTEUDO = {
         "descricao": "Mineiro que se preza não vive sem.",
         "valor": 90,
         "categoria": "Divertidos",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1559141680-d0bd7bc5af84?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -512,7 +512,7 @@ window.CONTEUDO = {
         "descricao": "Para guardar a lua de mel para sempre.",
         "valor": 800,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1726766406089-0308c800b6b2?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -520,7 +520,7 @@ window.CONTEUDO = {
         "descricao": "Para receber vocês aqui em casa.",
         "valor": 700,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1484632152040-840235adc262?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -528,7 +528,7 @@ window.CONTEUDO = {
         "descricao": "Para fazermos as nossas próprias canecas.",
         "valor": 300,
         "categoria": "Experiências",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1771523350533-a831d1f703a7?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -536,7 +536,7 @@ window.CONTEUDO = {
         "descricao": "Ver o nascer do sol lá de cima.",
         "valor": 1300,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -544,7 +544,7 @@ window.CONTEUDO = {
         "descricao": "Onde vão acontecer todas as maratonas de séries.",
         "valor": 1000,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1759722665629-29df6ee4f9a5?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -552,7 +552,7 @@ window.CONTEUDO = {
         "descricao": "Para a vista ficar ainda mais bonita.",
         "valor": 700,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1690935986319-c11e6cae84f7?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -560,7 +560,7 @@ window.CONTEUDO = {
         "descricao": "Para os churrascos com os amigos na casa nova.",
         "valor": 600,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -568,7 +568,7 @@ window.CONTEUDO = {
         "descricao": "Porque lua de mel sem sorvete não vale.",
         "valor": 100,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -576,7 +576,7 @@ window.CONTEUDO = {
         "descricao": "Talheres bonitos para os jantares em casa.",
         "valor": 450,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1760594308135-a13ba55dd6b4?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -584,7 +584,7 @@ window.CONTEUDO = {
         "descricao": "Para viajarmos tranquilos (e a mãe da noiva também).",
         "valor": 300,
         "categoria": "Lua de mel",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1581553673739-c4906b5d0de8?w=600&h=600&fit=crop&q=75&auto=format",
         "link": ""
       },
       {
@@ -592,7 +592,7 @@ window.CONTEUDO = {
         "descricao": "Pra ajudar o casal a começar a fazer sorvete artesanal",
         "valor": 500,
         "categoria": "Casa",
-        "imagem": "",
+        "imagem": "https://images.unsplash.com/photo-1629385744299-74b9cf013f52?w=600&h=600&fit=crop&q=75&auto=format",
         "link": "",
         "cotas": 0
       }
