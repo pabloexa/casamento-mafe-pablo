@@ -896,9 +896,15 @@
   function emv(id, v){ return id + String(v.length).padStart(2,'0') + v; }
   function crc16(s){ let c=0xFFFF; for (let i=0;i<s.length;i++){ c ^= s.charCodeAt(i)<<8; for (let j=0;j<8;j++) c = (c & 0x8000) ? ((c<<1)^0x1021)&0xFFFF : (c<<1)&0xFFFF; } return c.toString(16).toUpperCase().padStart(4,'0'); }
   const plain = (s, n) => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,n).toUpperCase();
-  function pixPayload(valor){
+  /* Mensagem que aparece no app do banco de quem paga (campo "infoAdicional" do Pix). {presente} vira o nome do presente. */
+  const MSG_PIX = 'Casamento Mafe e Pablo - {presente}';
+  const textoPix = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 .,!?:()\-]/g,'').replace(/\s+/g,' ').trim();
+  function pixPayload(valor, presente){
     const c = cfg(); if (!c.pixChave) return '';
-    const p = emv('00','01') + emv('26', emv('00','br.gov.bcb.pix') + emv('01', String(c.pixChave).trim()))
+    const chave = String(c.pixChave).trim();
+    const caber = 99 - 18 - 4 - chave.length - 4; // o bloco 26 do Pix tem no máximo 99 caracteres
+    const msg = textoPix(String(c.pixMensagem ?? MSG_PIX).replace(/\{presente\}/gi, presente || 'presente')).slice(0, caber).replace(/[\s,:\-]+$/, '');
+    const p = emv('00','01') + emv('26', emv('00','br.gov.bcb.pix') + emv('01', chave) + (msg && caber > 0 ? emv('02', msg) : ''))
       + emv('52','0000') + emv('53','986') + (Number(valor) ? emv('54', Number(valor).toFixed(2)) : '')
       + emv('58','BR') + emv('59', plain(c.pixNome || 'Noivos', 25) || 'NOIVOS') + emv('60', plain(c.pixCidade || 'Uberlandia', 15) || 'UBERLANDIA')
       + emv('62', emv('05','***')) + '6304';
@@ -916,7 +922,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
   function openGive(g){
-    const payload = pixPayload(g.valor);
+    const payload = pixPayload(g.valor, g.nome);
     let html = `<h3>${fmt(g.nome || 'Presente livre')}</h3>${Number(g.valor) ? `<div class="m-val">${brl(g.valor)}</div>` : '<div class="m-val">valor livre</div>'}`;
     if (payload){
       html += `<div class="qr">${qrSvg(payload)}</div>

@@ -438,7 +438,8 @@ function paineis(){
     T('config.whatsapp','WhatsApp que recebe as confirmações', {t:'tel', dica:'Com DDD, ex.: <b>34 99999-8888</b>.'}),
     T('config.pixChave','Chave Pix', {dica:'CPF, e-mail, chave aleatória ou celular. Se for celular, escreva com +55, ex.: <b>+5534999998888</b>.', aviso:'pix'}),
     T('config.pixNome','Nome de quem recebe o Pix'),
-    T('config.pixCidade','Cidade de quem recebe o Pix') ]});
+    T('config.pixCidade','Cidade de quem recebe o Pix'),
+    T('config.pixMensagem','Mensagem que vai no Pix', {dica:'Aparece escrita no app do banco de quem usa o QR code ou o Pix copia e cola. Escreva <b>{presente}</b> para colocar o nome do presente. Acentos e emojis são tirados sozinhos (o Pix não aceita) e textos longos são cortados em cerca de 55 letras. Deixe vazio para não mandar mensagem.'}) ]});
   L.push({ id:'compartilhar', nome:'Prévia no WhatsApp', grupo:'Ajustes', intro:'O título, o texto e a imagem que aparecem quando alguém manda o link do site no WhatsApp, Instagram ou Facebook.', custom:painelCompartilhar });
   L.push({ id:'publicar', nome:'Publicação', grupo:'Ajustes', intro:'Ligue o painel ao site uma vez e depois é só clicar em “Publicar no site”.', custom:painelPublicar });
   return L;

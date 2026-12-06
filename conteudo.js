@@ -5,6 +5,7 @@ window.CONTEUDO = {
     "pixChave": "+5534999902008",
     "pixNome": "Pablo Fernandes Crosara",
     "pixCidade": "Uberlândia",
+    "pixMensagem": "Casamento Mafe e Pablo - {presente}",
     "mapaBusca": "Chácara Bela Vista, R. João Vaz Ferreira, 300, Uberlândia - MG, 38412-681",
     "planilha": "https://script.google.com/macros/s/AKfycbwslF9evSKAa_nBCgIbbFNA0PgVew8mkMlX-C_1O_xp5YtsAbkYS4yCxybQMfOoR6UC7g/exec"
   },
