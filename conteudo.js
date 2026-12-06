@@ -2,10 +2,10 @@ window.CONTEUDO = {
   "config": {
     "dataEvento": "2027-06-05T15:30:00-03:00",
     "whatsapp": "34999902008",
-    "pixChave": "+5534999902008",
-    "pixNome": "Pablo Fernandes Crosara",
+    "pixChave": "casamentomafeepablo@gmail.com",
+    "pixNome": "40.079.271 Pablo Fernandes Crosara",
     "pixCidade": "Uberlândia",
-    "pixMensagem": "Casamento Mafe e Pablo - {presente}",
+    "pixMensagem": "Mafe e Pablo - {presente}",
     "mapaBusca": "Chácara Bela Vista, R. João Vaz Ferreira, 300, Uberlândia - MG, 38412-681",
     "planilha": "https://script.google.com/macros/s/AKfycbwslF9evSKAa_nBCgIbbFNA0PgVew8mkMlX-C_1O_xp5YtsAbkYS4yCxybQMfOoR6UC7g/exec"
   },

@@ -895,9 +895,9 @@
   /* ── Pix (BR Code estático) ── */
   function emv(id, v){ return id + String(v.length).padStart(2,'0') + v; }
   function crc16(s){ let c=0xFFFF; for (let i=0;i<s.length;i++){ c ^= s.charCodeAt(i)<<8; for (let j=0;j<8;j++) c = (c & 0x8000) ? ((c<<1)^0x1021)&0xFFFF : (c<<1)&0xFFFF; } return c.toString(16).toUpperCase().padStart(4,'0'); }
-  const plain = (s, n) => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,n).toUpperCase();
+  const plain = (s, n) => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0,n).trim().toUpperCase();
   /* Mensagem que aparece no app do banco de quem paga (campo "infoAdicional" do Pix). {presente} vira o nome do presente. */
-  const MSG_PIX = 'Casamento Mafe e Pablo - {presente}';
+  const MSG_PIX = 'Mafe e Pablo - {presente}';
   const textoPix = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 .,!?:()\-]/g,'').replace(/\s+/g,' ').trim();
   function pixPayload(valor, presente){
     const c = cfg(); if (!c.pixChave) return '';
